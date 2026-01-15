@@ -1,0 +1,50 @@
+mport telebot
+bot = telebot.TeleBot("8558341910:AAE4hmAXJpm7JzrS_rDUbhjctbQKVrjTT00")
+
+@bot.message_handler(commands=['start'])
+def start(message):
+    bot.reply_to(message, "Привет. Я бот про экологию. Напиши /quiz или задай вопрос.")
+
+@bot.message_handler(commands=['quiz'])
+def quiz(message):
+    bot.reply_to(
+        message,
+        "Вопрос:\n"
+        "Что такое АЭС?"
+    )
+
+@bot.message_handler(content_types=['text'])
+def answer(message):
+    text = message.text.lower()
+
+    if "аэс" in text:
+        bot.reply_to(
+            message,
+            "АЭС — это атомная электростанция. она вырабатывает электричество с помощью ядерной энергии."
+        )
+
+    elif "пластик" in text:
+        bot.reply_to(
+            message,
+            "Пластик разлагается очень долго и вредит природе."
+        )
+
+    elif "мусор" in text:
+        bot.reply_to(
+            message,
+            "Мусор нужно сортировать, чтобы его можно было переработать."
+        )
+
+    elif "электростанция" in text:
+        bot.reply_to(
+            message,
+            "Электростанции вырабатывают электричество."
+        )
+
+    else:
+        bot.reply_to(
+            message,
+            "Я понимаю только вопросы про экологию."
+        )
+
+bot.polling()
